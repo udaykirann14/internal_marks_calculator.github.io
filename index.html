@@ -37,7 +37,7 @@ margin-bottom:20px;
 color:#1e293b;
 }
 
-input,select{
+input{
 width:100%;
 padding:12px;
 margin:8px 0;
@@ -77,8 +77,25 @@ color:#2563eb;
 text-align:center;
 margin:10px 0;
 }
+
+.status{
+font-size:20px;
+font-weight:bold;
+text-align:center;
+margin-top:10px;
+}
+
+.footer{
+position:fixed;
+bottom:10px;
+left:50%;
+transform:translateX(-50%);
+color:white;
+font-size:20px;
+}
 </style>
 </head>
+
 <body>
 
 <div class="container">
@@ -93,13 +110,11 @@ margin:10px 0;
 
 <input type="number" id="aat2" placeholder="AAT 2 (Out of 10)" min="0" max="10">
 
-
 <input type="number"
 id="attendance"
 placeholder="Attendance Marks (Out of 5)"
 min="0"
 max="5">
-
 
 <button onclick="calculate()">Calculate Internal</button>
 
@@ -107,26 +122,15 @@ max="5">
 
 <div class="score" id="score"></div>
 
+<div class="status" id="status"></div>
 
 </div>
 
-
 </div>
 
-<div style="
-position:fixed;
-bottom:10px;
-left:50%;
-transform:translateX(-50%);
-color:white;
-font-size:20px;
-">
-developed by uday
+<div class="footer">
+Developed by Uday
 </div>
-
-</body>
-</html>
-
 
 <script>
 
@@ -140,16 +144,16 @@ let aat2 = Number(document.getElementById("aat2").value);
 
 let attendance = Number(document.getElementById("attendance").value);
 
-let best = Math.max(mid1,mid2);
-let other = Math.min(mid1,mid2);
+let best = Math.max(mid1, mid2);
+let other = Math.min(mid1, mid2);
 
-let best20 = (best*20)/30;
-let other20 = (other*20)/30;
+let best20 = (best * 20) / 30;
+let other20 = (other * 20) / 30;
 
-let term = (best20*0.75)+(other20*0.25);
+let term = (best20 * 0.75) + (other20 * 0.25);
 
-let aatAvg = (aat1+aat2)/2;
-let aatMarks = (aatAvg*15)/10;
+let aatAvg = (aat1 + aat2) / 2;
+let aatMarks = (aatAvg * 15) / 10;
 
 let internal = term + aatMarks + attendance;
 
@@ -158,25 +162,19 @@ let finalInternal = Math.round(internal);
 let qualification = "";
 
 if(finalInternal >= 20)
-    qualification = "✅ QUALIFIED";
+{
+qualification = "✅ QUALIFIED";
+}
 else
-    qualification = "❌ NOT QUALIFIED";
-document.getElementById("result").style.display="block";
+{
+qualification = "❌ NOT QUALIFIED";
+}
 
- document.getElementById("score").innerHTML=
-internal.toFixed(2)+" / 40";
-/*
-document.getElementById("termMarks").innerHTML=
-"Term Exam Marks: "+term.toFixed(2)+" / 20";
+document.getElementById("result").style.display = "block";
 
-document.getElementById("aatMarks").innerHTML=
-"AAT Marks: "+aatMarks.toFixed(2)+" / 15";
+document.getElementById("score").innerHTML =
+internal.toFixed(2) + " / 40";
 
-document.getElementById("attendanceMarks").innerHTML=
-"Attendance Marks: "+attendance+" / 5"; */
-
-/* document.getElementById("status").innerHTML=
-"Status: "+performance; */
 document.getElementById("status").innerHTML =
 "Qualification Status: " + qualification;
 
