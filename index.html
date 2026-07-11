@@ -6,9 +6,6 @@
 <title>BEC Internal Marks Calculator</title>
 
 <style>
-/* ==========================================
-   ROOT VARIABLES
-========================================== */
 :root{
     --primary:#2563eb;
     --primary-dark:#1d4ed8;
@@ -29,10 +26,6 @@
 
     --transition:0.3s ease;
 }
-
-/* ==========================================
-   GLOBAL RESET
-========================================== */
 *,
 *::before,
 *::after{
@@ -60,10 +53,6 @@ body{
 
     overflow-x:hidden;
 }
-
-/* ==========================================
-   MAIN CONTAINER
-========================================== */
 .container{
     width:100%;
     max-width:520px;
@@ -81,9 +70,6 @@ body{
     animation:fadeUp 0.7s ease;
 }
 
-/* ==========================================
-   TITLE
-========================================== */
 h1{
     text-align:center;
 
@@ -95,9 +81,6 @@ h1{
     font-weight:700;
 }
 
-/* ==========================================
-   INPUTS
-========================================== */
 input{
     width:100%;
 
@@ -131,9 +114,6 @@ input:hover{
     border-color:var(--primary);
 }
 
-/* ==========================================
-   BUTTON
-========================================== */
 button{
     width:100%;
 
@@ -176,7 +156,6 @@ button:active{
     transform:scale(0.98);
 }
 
-/* Shine Effect */
 button::before{
     content:"";
 
@@ -203,9 +182,6 @@ button:hover::before{
     left:100%;
 }
 
-/* ==========================================
-   RESULT CARD
-========================================== */
 .result{
     display:none;
 
@@ -220,9 +196,6 @@ button:hover::before{
     animation:fadeIn 0.5s ease;
 }
 
-/* ==========================================
-   SCORE
-========================================== */
 .score{
     text-align:center;
 
@@ -237,9 +210,7 @@ button:hover::before{
     animation:pulse 2s infinite;
 }
 
-/* ==========================================
-   STATUS
-========================================== */
+
 .status{
     text-align:center;
 
@@ -249,10 +220,6 @@ button:hover::before{
 
     color:var(--text);
 }
-
-/* ==========================================
-   FOOTER
-========================================== */
 .footer{
     position:fixed;
 
@@ -271,9 +238,6 @@ button:hover::before{
     animation:float 3s ease-in-out infinite;
 }
 
-/* ==========================================
-   ANIMATIONS
-========================================== */
 
 @keyframes fadeUp{
     from{
@@ -327,9 +291,6 @@ button:hover::before{
     }
 }
 
-/* ==========================================
-   RESPONSIVE DESIGN
-========================================== */
 @media(max-width:600px){
 
     .container{
