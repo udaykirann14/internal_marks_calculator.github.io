@@ -1,409 +1,325 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <script data-goatcounter="https://becinternalmarkscalculator.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BEC Internal Marks Calculator</title>
 
 <style>
-:root{
+:root {
     --primary:#2563eb;
     --primary-dark:#1d4ed8;
     --secondary:#06b6d4;
-
     --white:#ffffff;
     --text:#1e293b;
     --border:#d1d5db;
-
     --surface:#f8fafc;
-    --surface-dark:#e2e8f0;
-
-    --shadow:
-        0 15px 40px rgba(0,0,0,0.15);
-
+    --shadow:0 15px 40px rgba(0,0,0,0.15);
     --radius-lg:20px;
     --radius-md:12px;
-
     --transition:0.3s ease;
 }
-*,
-*::before,
-*::after{
+*,*::before,*::after {
     margin:0;
     padding:0;
     box-sizing:border-box;
 }
-
-body{
-    font-family:Arial, sans-serif;
+body {
+    font-family:Arial,sans-serif;
     min-height:100vh;
-
     display:flex;
     justify-content:center;
     align-items:center;
-
     padding:20px;
-
-    background:
-    linear-gradient(
-        135deg,
-        var(--primary),
-        var(--secondary)
-    );
-
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
     overflow-x:hidden;
 }
-.container{
+.container {
     width:100%;
     max-width:520px;
-
     padding:32px;
-
     background:rgba(255,255,255,0.95);
-
     backdrop-filter:blur(10px);
-
     border-radius:var(--radius-lg);
-
     box-shadow:var(--shadow);
-
     animation:fadeUp 0.7s ease;
 }
-
-h1{
+h1 {
     text-align:center;
-
     color:var(--text);
-
     margin-bottom:25px;
-
     font-size:2rem;
     font-weight:700;
 }
-
-input{
+input {
     width:100%;
-
     padding:14px 16px;
-
     margin:10px 0;
-
     border:1px solid var(--border);
-
     border-radius:var(--radius-md);
-
     font-size:16px;
-
     transition:all var(--transition);
-
     background:var(--white);
 }
-
-input:focus{
+input:focus {
     outline:none;
-
     border-color:var(--primary);
-
-    box-shadow:
-    0 0 0 4px rgba(37,99,235,0.15);
-
+    box-shadow:0 0 0 4px rgba(37,99,235,0.15);
     transform:translateY(-2px);
 }
-
-input:hover{
-    border-color:var(--primary);
-}
-
-button{
+input:hover { border-color:var(--primary); }
+button {
     width:100%;
-
     padding:15px;
-
     margin-top:15px;
-
     border:none;
     border-radius:var(--radius-md);
-
-    background:
-    linear-gradient(
-        135deg,
-        var(--primary),
-        var(--primary-dark)
-    );
-
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
     color:var(--white);
-
     font-size:18px;
     font-weight:600;
-
     cursor:pointer;
-
     transition:all var(--transition);
-
     position:relative;
-
     overflow:hidden;
 }
-
-button:hover{
+button:hover {
     transform:translateY(-3px);
-
-    box-shadow:
-    0 10px 25px rgba(37,99,235,0.35);
+    box-shadow:0 10px 25px rgba(37,99,235,0.35);
 }
-
-button:active{
-    transform:scale(0.98);
+button:disabled {
+    opacity:0.65;
+    cursor:not-allowed;
+    transform:none;
 }
-
-button::before{
-    content:"";
-
-    position:absolute;
-
-    top:0;
-    left:-100%;
-
-    width:100%;
-    height:100%;
-
-    background:
-    linear-gradient(
-        120deg,
-        transparent,
-        rgba(255,255,255,0.4),
-        transparent
-    );
-
-    transition:0.8s;
-}
-
-button:hover::before{
-    left:100%;
-}
-
-.result{
+.result {
     display:none;
-
     margin-top:25px;
-
     padding:20px;
-
     background:var(--surface);
-
     border-radius:var(--radius-md);
-
     animation:fadeIn 0.5s ease;
 }
-
-.score{
+.score {
     text-align:center;
-
     font-size:2rem;
-
     font-weight:700;
-
     color:var(--primary);
-
     margin:15px 0;
-
     animation:pulse 2s infinite;
 }
-
-
-.status{
+.status {
     text-align:center;
-
     font-size:1.2rem;
-
     font-weight:600;
-
     color:var(--text);
 }
-.footer{
+#saveStatus {
+    text-align:center;
+    margin-top:14px;
+    font-size:14px;
+    line-height:1.5;
+    color:var(--text);
+}
+.footer {
     position:fixed;
-
     bottom:15px;
     left:50%;
-
     transform:translateX(-50%);
-
     color:white;
-
     font-size:18px;
     font-weight:500;
-
     letter-spacing:0.5px;
-
     animation:float 3s ease-in-out infinite;
 }
-
-
-@keyframes fadeUp{
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
+@keyframes fadeUp {
+    from {opacity:0;transform:translateY(30px);}
+    to {opacity:1;transform:translateY(0);}
 }
-
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform:translateY(15px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
+@keyframes fadeIn {
+    from {opacity:0;transform:translateY(15px);}
+    to {opacity:1;transform:translateY(0);}
 }
-
-@keyframes pulse{
-    0%{
-        transform:scale(1);
-    }
-
-    50%{
-        transform:scale(1.03);
-    }
-
-    100%{
-        transform:scale(1);
-    }
+@keyframes pulse {
+    0%,100% {transform:scale(1);}
+    50% {transform:scale(1.03);}
 }
-
-@keyframes float{
-    0%{
-        transform:translateX(-50%) translateY(0);
-    }
-
-    50%{
-        transform:translateX(-50%) translateY(-4px);
-    }
-
-    100%{
-        transform:translateX(-50%) translateY(0);
-    }
+@keyframes float {
+    0%,100% {transform:translateX(-50%) translateY(0);}
+    50% {transform:translateX(-50%) translateY(-4px);}
 }
-
-@media(max-width:600px){
-
-    .container{
-        padding:24px;
-    }
-
-    h1{
-        font-size:1.6rem;
-    }
-
-    .score{
-        font-size:1.8rem;
-    }
-
-    button{
-        font-size:16px;
-    }
-
-    .footer{
-        font-size:15px;
-    }
+@media(max-width:600px) {
+    .container {padding:24px;}
+    h1 {font-size:1.6rem;}
+    .score {font-size:1.8rem;}
+    button {font-size:16px;}
+    .footer {font-size:15px;}
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-<h1>Semester Internal Calculator</h1>
+    <h1>Semester Internal Calculator</h1>
 
-<input type="number" id="mid1" placeholder="Mid 1 (Out of 30)" min="0" max="30">
+    <input type="text" id="rollNumber"
+           placeholder="Enter Your Roll Number"
+           autocomplete="off" maxlength="30">
 
-<input type="number" id="mid2" placeholder="Mid 2 (Out of 30)" min="0" max="30">
+    <input type="number" id="mid1"
+           placeholder="Mid 1 (Out of 30)" min="0" max="30" step="any">
 
-<input type="number" id="aat1" placeholder="AAT 1 (Out of 10)" min="0" max="10">
+    <input type="number" id="mid2"
+           placeholder="Mid 2 (Out of 30)" min="0" max="30" step="any">
 
-<input type="number" id="aat2" placeholder="AAT 2 (Out of 10)" min="0" max="10">
+    <input type="number" id="aat1"
+           placeholder="AAT 1 (Out of 10)" min="0" max="10" step="any">
 
-<input type="number"
-id="attendance"
-placeholder="Attendance Marks (Out of 5)"
-min="0"
-max="5">
+    <input type="number" id="aat2"
+           placeholder="AAT 2 (Out of 10)" min="0" max="10" step="any">
 
-<button onclick="calculate()">Calculate Internal</button>
+    <input type="number" id="attendance"
+           placeholder="Attendance Marks (Out of 5)"
+           min="0" max="5" step="any">
 
-<div class="result" id="result">
+    <button id="calculateBtn" onclick="calculate()">
+        Calculate Internal
+    </button>
 
-<div class="score" id="score"></div>
+    <p id="saveStatus" role="status" aria-live="polite"></p>
 
-<div class="status" id="status"></div>
-
+    <div class="result" id="result">
+        <div class="score" id="score"></div>
+        <div class="status" id="status"></div>
+    </div>
 </div>
 
-</div>
+<div class="footer">Developed by Uday</div>
 
-<div class="footer">
-Developed by Uday
-</div>
+<!-- Supabase JavaScript library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+const SUPABASE_URL = "https://ufoenasadrusjslpeneb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_iAy1hO-07SqaAX794Hlx4g_VCRHxxkr";
 
-function calculate(){
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
-let mid1 = Number(document.getElementById("mid1").value);
-let mid2 = Number(document.getElementById("mid2").value);
+async function calculate() {
+    const button = document.getElementById("calculateBtn");
+    const status = document.getElementById("saveStatus");
 
-let aat1 = Number(document.getElementById("aat1").value);
-let aat2 = Number(document.getElementById("aat2").value);
+    const rollNumber = document.getElementById("rollNumber")
+        .value.trim().toUpperCase();
 
-let attendance = Number(document.getElementById("attendance").value);
+    const fields = [
+        {id:"mid1", max:30, name:"Mid 1"},
+        {id:"mid2", max:30, name:"Mid 2"},
+        {id:"aat1", max:10, name:"AAT 1"},
+        {id:"aat2", max:10, name:"AAT 2"},
+        {id:"attendance", max:5, name:"Attendance"}
+    ];
 
-let best = Math.max(mid1, mid2);
-let other = Math.min(mid1, mid2);
+    if (!rollNumber) {
+        alert("Please enter your roll number.");
+        return;
+    }
 
-let best20 = (best * 20) / 30;
-let other20 = (other * 20) / 30;
+    if (rollNumber.length > 30) {
+        alert("Roll number is too long.");
+        return;
+    }
 
-let term = (best20 * 0.75) + (other20 * 0.25);
+    const marks = {};
 
-let aatAvg = (aat1 + aat2) / 2;
-let aatMarks = (aatAvg * 15) / 10;
+    for (const field of fields) {
+        const raw = document.getElementById(field.id).value;
 
-let internal = term + aatMarks + attendance;
+        if (raw.trim() === "") {
+            alert("Please enter " + field.name + " marks.");
+            return;
+        }
 
-let finalInternal = Math.round(internal);
+        const value = Number(raw);
 
-let qualification = "";
+        if (!Number.isFinite(value) ||
+            value < 0 || value > field.max) {
+            alert("Enter valid " + field.name +
+                  " marks between 0 and " + field.max + ".");
+            return;
+        }
 
-if(finalInternal >= 20)
-{
-qualification = "✅ QUALIFIED";
+        marks[field.id] = value;
+    }
+
+    const mid1 = marks.mid1;
+    const mid2 = marks.mid2;
+    const aat1 = marks.aat1;
+    const aat2 = marks.aat2;
+    const attendance = marks.attendance;
+
+    // Original calculator formula
+    const best = Math.max(mid1, mid2);
+    const other = Math.min(mid1, mid2);
+
+    const best20 = (best * 20) / 30;
+    const other20 = (other * 20) / 30;
+
+    const term = (best20 * 0.75) + (other20 * 0.25);
+
+    const aatAvg = (aat1 + aat2) / 2;
+    const aatMarks = (aatAvg * 15) / 10;
+
+    const internal = term + aatMarks + attendance;
+    const finalInternal = Math.round(internal);
+
+    const qualification = finalInternal >= 20
+        ? "QUALIFIED"
+        : "NOT QUALIFIED";
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("score").textContent =
+        internal.toFixed(2) + " / 40";
+
+    document.getElementById("status").textContent =
+        "Qualification Status: " + qualification;
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+    status.textContent = "Submitting your marks...";
+
+    try {
+        const {error} = await supabaseClient
+            .from("mark_submissions")
+            .insert({
+                roll_number: rollNumber,
+                mid1: mid1,
+                mid2: mid2,
+                aat1: aat1,
+                aat2: aat2,
+                attendance: attendance
+            });
+
+        if (error) throw error;
+
+        status.textContent = "Marks submitted successfully!";
+    } catch (error) {
+        console.error("Supabase submission error:", error);
+        status.textContent =
+            "Could not save your marks. Please try again.";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Calculate Internal";
+    }
 }
-else
-{
-qualification = "❌ NOT QUALIFIED";
-}
-
-document.getElementById("result").style.display = "block";
-
-document.getElementById("score").innerHTML =
-internal.toFixed(2) + " / 40";
-
-document.getElementById("status").innerHTML =
-"Qualification Status: " + qualification;
-
-}
-
 </script>
-
 </body>
 </html>
-
